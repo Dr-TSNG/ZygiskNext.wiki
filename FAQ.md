@@ -6,7 +6,11 @@ ZygiskNext 的前身是 ZygiskOnKernelSU ，该项目的最初目的是为了以
 
 ## ZygiskNext 可以运行在什么环境？
 
-目前 ZygiskNext 可以以 Magisk 模块的形式运行在 KernelSU 、Magisk 和 APatch 上。未来可能以 Magisk 模块之外的形式呈现
+目前 ZygiskNext 可以以 Magisk 模块的形式运行在 KernelSU 、Magisk 和 APatch 上，Magisk 用户需要禁用内置 Zygisk 才能使用 ZygiskNext 。未来可能以 Magisk 模块之外的形式呈现
+
+## ZygiskNext 相比 Zygisk 有什么优势？为什么要在 Magisk 上使用 ZygiskNext ？
+
+作为独立模块的 ZygiskNext 相比 Zygisk 更具灵活性，且 ZygiskNext 的开发者仍在不断探索更好的注入方式和开发新功能（如 [Zygisk Next Module](https://github.com/5ec1cff/ZygiskNextModuleSample)）。此外，ZygiskNext 的隐蔽性相比原版 Zygisk 也更好。
 
 ## ZygiskNext 中的 Root 实现有什么用？
 
