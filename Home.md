@@ -1,1 +1,1 @@
-Welcome to the ZygiskNext wiki!
+[FAQ](https://github.com/Dr-TSNG/ZygiskNext/wiki/FAQ)
