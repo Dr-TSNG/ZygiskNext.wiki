@@ -84,6 +84,8 @@ ZN.
 
 你的内核提供者可能集成了 KernelSU ，这常见于第三方系统，请联系你的内核提供者获取未集成 KernelSU 的内核。
 
+自 [ZN 1.2.2](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.2.2) 起，ZN 检测到 KernelSU 的存在当且仅当 KernelSU 被同时安装在内核与用户空间。用户空间安装了 KernelSU 的判断准则是文件 `/data/adb/ksud` 存在，即删除该文件会阻止 ZN 识别 KernelSU 。因此系统的内核存在 KernelSU 而不使用 KernelSU 的用户只要确保不安装 KernelSU App ，应该不会遇到上述问题。
+
 ### 我是 Magisk 用户，为什么 Magisk App 首页的 Zygisk 状态显示为「否」？
 
 因为你安装了多个 Root 实现或 ZygiskNext 未检测到你的 Magisk （可能是使用第三方 Magisk）。
