@@ -2,15 +2,33 @@
 
 ## ZygiskNext 是什么？
 
-ZygiskNext 的前身是 ZygiskOnKernelSU ，该项目的最初目的是为了以 Magisk 模块的形式在 KernelSU 中实现 Magisk 中的 Zygisk 功能，即向 zygote 进程注入代码的功能。现在的 ZygiskNext 的主要工作方向是探索更好的 zygote 注入方式，以及研究 zygote 之外的进程的注入。
+ZygiskNext 的前身是 ZygiskOnKernelSU ，该项目的最初目的是为了以 Magisk 模块的形式在 KernelSU 中实现 Magisk 中的 Zygisk 功能，即向 Zygote 进程（也就是负责产生所有 App 进程的进程）注入代码的功能。
+
+现在的 ZygiskNext 的主要工作方向是探索更好的 zygote 注入方式，以及研究 zygote 之外的进程的注入。
+
+## ZN 是什么？
+
+ZygiskNext 的简称。下文中可能会用 ZN 简称 ZygiskNext 。
 
 ## ZygiskNext 的简称是什么？
 
-ZN.
+ZN. 请在讨论或反馈时不要发明「zy」「zyg」这种没有辨识度的简称。
 
 ## ZygiskNext 可以运行在什么环境？
 
-目前 ZygiskNext 可以以 Magisk 模块的形式运行在 KernelSU 、Magisk 和 APatch 上，Magisk 用户需要禁用内置 Zygisk 才能使用 ZygiskNext 。未来可能以 Magisk 模块之外的形式呈现
+1. Root 实现
+
+目前 ZygiskNext 可以以 Magisk 模块的形式运行在 KernelSU 、Magisk 和 APatch 上，Magisk 用户需要禁用内置 Zygisk 才能使用 ZygiskNext 。
+
+未来可能以 Magisk 模块之外的形式呈现
+
+2. 处理器架构
+
+运行 ZN 需要 arm64 和 x86-64 架构，这包括了纯 64 位和 64 / 32 位；纯 32 位系统暂不支持。因此 ZN 可运行在 arm64 真机与 x64 模拟器上。
+
+Zygisk 功能支持 arm64 / arm32 / x64 / x86 ，也就是支持向 64 位和 32 位 zygote 注入代码。
+
+一些纯 64 位而使用转译模拟 32 位的系统也可以支持，目前已知 tango 转译是支持的。
 
 ## ZygiskNext 有什么用处？
 
