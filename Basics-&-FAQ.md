@@ -70,14 +70,11 @@ At the same time, KernelSU also has a switch called "Unmount Modules by Default"
 
 Similar to KernelSU.
 
-### What does "comply with the denylist" mean?
+### What does "Enforce denylist" mean?
 
-It is consistent with the "comply with the denylist" behavior of Magisk, that is, Apps in the "denylist" will not be loaded with the Zygisk module, and the Magisk module will be unmounted in its process to "remove the effects of the Magisk module".
+It is consistent with the "enforce denylist" behavior of Magisk, that is, Apps in the "denylist" will not be loaded with the Zygisk module, and the Magisk module will be unmounted in its process to "remove the effects of the Magisk module".
 
-However, in fact, many effects cannot be simply eliminated by these methods, so it is incorrect to regard this feature as "hiding root", it
-
-
-only exists to be consistent with Magisk implementation.
+However, in fact, many effects cannot be simply eliminated by these methods, so it is incorrect to regard this feature as "hiding root", it only exists to be consistent with Magisk implementation.
 
 ### How to enable or disable "Enforce denylist"?
 
