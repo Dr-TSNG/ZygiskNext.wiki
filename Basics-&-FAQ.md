@@ -80,7 +80,7 @@ However, in fact, many effects cannot be simply eliminated by these methods, so 
 
 You can enable or disable it through WebUI. For KernelSU and APatch, the WebUI function is built into the manager. For Magisk, you can use [KsuWebUI Standalone](https://github.com/5ec1cff/KsuWebUIStandalone/releases) to access the module's WebUI.
 
-You can also enable it in the root terminal using the command znctl enforce-denylist enabled and disable it using the command znctl enforce-denylist enabled.
+You can also enable it in the root terminal using the command `znctl enforce-denylist enabled` and disable it using the command `znctl enforce-denylist disabled` .
 
 ### Why does my Xposed / Zygisk module doesn't work after I enable "Enforce denylist"?
 
