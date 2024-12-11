@@ -26,7 +26,7 @@ It may be presented in a form other than the Magisk module in the future.
 
 2. Processor architecture
 
-Running ZN requires arm64 and x86_64 architectures, which include pure 64-bit and 64/32-bit; pure 32-bit systems are not supported yet. Therefore, ZN can run on arm64 real machines and x64 emulators.
+Running ZN requires arm64, x86_64 or armeabi-v7a architectures. Therefore, ZN can run on arm64, x64, arm32(armv7l, armv8l) real machines and emulators. 32-bit x86 is unsupported.
 
 Zygisk function supports arm64/arm32/x64/x86, which means that it supports injecting code into 64-bit and 32-bit zygotes.
 
