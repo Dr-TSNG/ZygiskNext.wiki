@@ -2,9 +2,16 @@
 
 ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推出，其设计以提升隐蔽性为目的，避免产生更多扰动和痕迹。
 
-目前 1.3.0-RC1 版本的 ZN Linker 处于实验性阶段，实现了系统 linker 的部分功能，可以加载绝大多数常见 Zygisk 模块。
+## 1.3.1
 
-## 未实现的功能
+1. 该版本中，使用 ZN Linker 的情况下，如果有模块保留在进程中（即，存在模块未使用 `zygiskApi->setOption(DLCLOSE_MODULE_LIBRARY)` 请求卸载自身），则 ZN 加载器也会保留在内存中。如果开启了匿名内存，则 ZN 加载器相关内存也会被隐藏（该选项对于 ZN 加载器无法实时撤销）。
+2. 使用 ZN Linker 的情况下，模块的外部引用 `__cxa_atexit`, `__cxa_finalize`, `__cxa_thread_atexit_impl` 和 `dl_iterate_phdr` 会被链接到 ZN Linker 内部实现。  `dl_iterate_phdr` 的内部实现允许模块访问自身和其他模块的 dl_phdr_info ，这允许 libunwind 和 C++ 异常正常工作。
+
+## 1.3.0
+
+目前 ZN Linker 处于实验性阶段，实现了系统 linker 的部分功能，可以加载绝大多数常见 Zygisk 模块。
+
+### 未实现的功能
 
 1. TLS (Thread Local Storage) reolcation
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
@@ -19,7 +26,7 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 我们将在未来逐步开发上述未实现的特性。
 
-## 特色功能
+### 特色功能
 
 1. 模块将预加载在 zygote，提升应用启动性能；
 2. 为模块提供本地 cxa_atexit 实现，避免某些检测。
@@ -28,11 +35,20 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 # English
 
+
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
 
-It is in an experimental stage in the current version, 1.3.0-RC1. It implements part of the functionality of the system linker and is capable of loading most common Zygisk modules.
+# 1.3.1
 
-## Unimplemented features:
+1. In this version, when using the ZN Linker, if any module remains in the process (i.e., a module does not request to unload itself using `zygiskApi->setOption(DLCLOSE_MODULE_LIBRARY)`), the ZN loader will also remain in memory. If anonymous memory is enabled, the memory associated with the ZN loader will also be hidden (this option cannot be revoked in real time for the ZN loader).
+
+2. When using the ZN Linker, external references to modules `__cxa_atexit`, `__cxa_finalize`, `__cxa_thread_atexit_impl`, and `dl_iterate_phdr` will be linked into the ZN Linker's internal implementation. The internal implementation of `dl_iterate_phdr` allows modules to access their own and other modules' `dl_phdr_info`, which allows libunwind and C++ exceptions to function correctly.
+
+# 1.3.0
+
+It is in an experimental stage in the current version, 1.3.0. It implements part of the functionality of the system linker and is capable of loading most common Zygisk modules.
+
+### Unimplemented features:
 
 1. TLS (Thread Local Storage) relocation
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
@@ -47,7 +63,7 @@ You can still use dynamic linking functions such as dlopen within Zygisk modules
 
 We plan to gradually implement the above missing features in future versions.
 
-## Key features
+### Key features
 
 1. Modules are preloaded into the zygote process to improve application startup performance.
 2. Provides a local implementation of cxa_atexit for modules to help avoid certain detections.
