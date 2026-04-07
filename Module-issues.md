@@ -2,7 +2,7 @@
 
 Modules should ensure that they release the file descriptors (FDs) they create before the `onLoad` or `preSpecialize` callbacks complete. Failure to do so may result in unintended consequences, including but not limited to memory leaks or process crashes. Here, `fd` includes, but is not limited to, fds obtained through `connectCompanion`, and fds opened by the module itself (e.g., fds obtained through the `open` system call or the `SCM_RIGHTS` mechanism of Unix sockets).
 
-On Android, Zygote has an fd checking mechanism. If an unreasonable fd exists before fork, zygote will crash. Due to zygisk's isolation mechanism, if a Zygisk module leaks an fd during the `preSpecialize` phase, it will not cause zygote to crash, but only the forked child process will crash. In this case, leaking the fd will also cause child zygotes (including `webview_zygote` and `app_zygote`, the latter commonly found in Chrome-based browsers) to crash when creating a new process.
+Zygote has an fd checking mechanism. If an unreasonable fd exists before fork, zygote will crash. Due to zygisk's isolation mechanism, if a Zygisk module leaks an fd during the `preSpecialize` phase, it will not cause zygote to crash, but only the forked child process will crash. In this case, leaking the fd will also cause child zygotes (including `webview_zygote` and `app_zygote`, the latter commonly found in Chrome-based browsers) to crash when creating a new process.
 
 The original Zygisk framework has mechanisms to automatically close malfunctioning FDs before forking, which we believe is unreasonable because module-specific issues shouldn't be handled by the Zygisk framework. Therefore, we plan to **remove this mechanism** .
 
