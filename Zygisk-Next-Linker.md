@@ -42,17 +42,17 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
 
-# 1.4.0
+## 1.4.0
 
 1. Added TLS relocation support; the compiled module does not need to enable the `-femulated-tls` option (Android SDK 29+ does not enable it by default).
 
-# 1.3.1
+## 1.3.1
 
 1. In this version, when using the ZN Linker, if any module remains in the process (i.e., a module does not request to unload itself using `zygiskApi->setOption(DLCLOSE_MODULE_LIBRARY)`), the ZN loader will also remain in memory. If anonymous memory is enabled, the memory associated with the ZN loader will also be hidden (this option cannot be revoked in real time for the ZN loader).
 
 2. When using the ZN Linker, external references to modules `__cxa_atexit`, `__cxa_finalize`, `__cxa_thread_atexit_impl`, and `dl_iterate_phdr` will be linked into the ZN Linker's internal implementation. The internal implementation of `dl_iterate_phdr` allows modules to access their own and other modules' `dl_phdr_info`, which allows libunwind and C++ exceptions to function correctly.
 
-# 1.3.0
+## 1.3.0
 
 It is in an experimental stage in the current version, 1.3.0. It implements part of the functionality of the system linker and is capable of loading most common Zygisk modules.
 
