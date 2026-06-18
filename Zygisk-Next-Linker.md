@@ -2,6 +2,10 @@
 
 ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推出，其设计以提升隐蔽性为目的，避免产生更多扰动和痕迹。
 
+## 1.4.0
+
+1. 增加 TLS 重定位支持，编译模块无需打开 `-femulated-tls` 选项（Android SDK 29+ 默认不打开）
+
 ## 1.3.1
 
 1. 该版本中，使用 ZN Linker 的情况下，如果有模块保留在进程中（即，存在模块未使用 `zygiskApi->setOption(DLCLOSE_MODULE_LIBRARY)` 请求卸载自身），则 ZN 加载器也会保留在内存中。如果开启了匿名内存，则 ZN 加载器相关内存也会被隐藏（该选项对于 ZN 加载器无法实时撤销）。
@@ -37,6 +41,10 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
+
+# 1.4.0
+
+1. Added TLS relocation support; the compiled module does not need to enable the `-femulated-tls` option (Android SDK 29+ does not enable it by default).
 
 # 1.3.1
 
