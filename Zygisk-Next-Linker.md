@@ -13,7 +13,7 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 ### 未实现的功能
 
-1. TLS (Thread Local Storage) reolcation
+1. ~~TLS (Thread Local Storage) reolcation~~ ([1.4.0](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.4.0))
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
 3. ~~RELR relative relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
 4. GNU Symbol Versioning
@@ -50,7 +50,7 @@ It is in an experimental stage in the current version, 1.3.0. It implements part
 
 ### Unimplemented features:
 
-1. TLS (Thread Local Storage) relocation
+1. ~~TLS (Thread Local Storage) reolcation~~ ([1.4.0](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.4.0))
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
 3. ~~RELR relative relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
 4. GNU Symbol Versioning
