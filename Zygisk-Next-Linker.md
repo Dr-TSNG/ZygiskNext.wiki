@@ -60,7 +60,7 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
 
-# Update Logs
+# Update Notes
 
 ## 1.4.1
 
