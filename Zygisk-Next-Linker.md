@@ -1,6 +1,13 @@
-# 中文
+# ZN Linker
 
 ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推出，其设计以提升隐蔽性为目的，避免产生更多扰动和痕迹。
+
+# 更新日志
+
+## 1.4.1
+
+1. 改进符号查找方式（参见下文）
+2. 修复使用 emutls 的模块的问题
 
 ## 1.4.0
 
@@ -15,7 +22,7 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 目前 ZN Linker 处于实验性阶段，实现了系统 linker 的部分功能，可以加载绝大多数常见 Zygisk 模块。
 
-### 未实现的功能
+## 未实现的功能
 
 1. ~~TLS (Thread Local Storage) reolcation~~ ([1.4.0](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.4.0))
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
@@ -30,7 +37,7 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 我们将在未来逐步开发上述未实现的特性。
 
-### 特色功能
+## 特色功能
 
 1. 模块将预加载在 zygote，提升应用启动性能；
 2. 为模块提供本地 cxa_atexit 实现，避免某些检测。
@@ -49,10 +56,16 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 ---
 
-# English
-
+# ZN Linker
 
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
+
+# Update Logs
+
+## 1.4.1
+
+1. Improved symbol lookup method (see below)
+2. Fixed issues with modules using emutls
 
 ## 1.4.0
 
@@ -68,7 +81,7 @@ Zygisk Next Linker is an builtin dynamic loader designed to operate separately f
 
 It is in an experimental stage in the current version, 1.3.0. It implements part of the functionality of the system linker and is capable of loading most common Zygisk modules.
 
-### Unimplemented features:
+## Unimplemented features:
 
 1. ~~TLS (Thread Local Storage) reolcation~~ ([1.4.0](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.4.0))
 2. ~~Android packed relocation~~ ([1.3.0-RC4](https://github.com/Dr-TSNG/ZygiskNext/releases/tag/v1.3.0-RC4))
@@ -83,7 +96,7 @@ You can still use dynamic linking functions such as dlopen within Zygisk modules
 
 We plan to gradually implement the above missing features in future versions.
 
-### Key features
+## Key features
 
 1. Modules are preloaded into the zygote process to improve application startup performance.
 2. Provides a local implementation of cxa_atexit for modules to help avoid certain detections.
