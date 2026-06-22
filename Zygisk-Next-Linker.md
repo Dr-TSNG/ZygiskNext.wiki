@@ -4,6 +4,10 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 
 # 更新日志
 
+## 1.4.2
+
+1. 修复 Android 8 和 8.1 上加载自身和模块的问题
+
 ## 1.4.1
 
 1. 改进符号查找方式（参见下文）
@@ -61,6 +65,10 @@ ZN Linker 是一个独立于系统 linker 的动态加载器，自 1.3.0 起推�
 Zygisk Next Linker is an builtin dynamic loader designed to operate separately from the system linker. It has been released since version 1.3.0. Its primary goal is to enhance stealth and minimize runtime disturbances or detectable traces.
 
 # Update Notes
+
+## 1.4.2
+
+1. Fixed an issue with loading self and modules on Android 8 and 8.1.
 
 ## 1.4.1
 
